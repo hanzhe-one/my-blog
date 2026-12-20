@@ -1,6 +1,9 @@
-# Cloudflare Pages configuration for the blog.
-# Build command (set in the Cloudflare dashboard): bun run build
-# Build output directory (set in the Cloudflare dashboard): dist
+# Cloudflare Workers configuration for the blog.
+# Deploy with `wrangler deploy` after building. The Worker build is NOT the
+# Vercel build: run it with ADAPTER=cloudflare so astro.config.ts picks the
+# Cloudflare adapter and the xiaozhe.loc.cc site URL.
+# Build command (set in the Cloudflare dashboard): ADAPTER=cloudflare bun run build
+# Deploy command (set in the Cloudflare dashboard): wrangler deploy
 name = "my-blog"
 compatibility_date = "2026-12-20"
 

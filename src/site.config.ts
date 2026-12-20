@@ -74,6 +74,12 @@ export const theme: ThemeUserConfig = {
   }
 }
 
+// One repo, two hosts — see astro.config.ts. The backup (Cloudflare Workers)
+// build sets ADAPTER=cloudflare; the main (Vercel) build leaves it unset.
+// Evaluated at build time; the values are baked into virtual:config.
+const isCloudflare = process.env.ADAPTER === 'cloudflare'
+const siteUrl = isCloudflare ? 'https://xiaozhe.loc.cc' : 'https://xiaozheblog.vercel.app'
+
 export const integ: IntegrationUserConfig = {
   // Links management
   // See: https://astro-pure.js.org/docs/integrations/links
@@ -84,8 +90,8 @@ export const integ: IntegrationUserConfig = {
     applyTip: [
       { name: 'Name', val: theme.title },
       { name: 'Desc', val: theme.description || 'Null' },
-      { name: 'Link', val: 'https://xiaozhe.loc.cc/' },
-      { name: 'Avatar', val: 'https://xiaozhe.loc.cc/avatar.jpg' }
+      { name: 'Link', val: `${siteUrl}/` },
+      { name: 'Avatar', val: `${siteUrl}/avatar.jpg` }
     ],
     cacheAvatar: false
   },
