@@ -84,8 +84,8 @@ export const integ: IntegrationUserConfig = {
     applyTip: [
       { name: 'Name', val: theme.title },
       { name: 'Desc', val: theme.description || 'Null' },
-      { name: 'Link', val: 'https://xiaozhe.loc.cc/' },
-      { name: 'Avatar', val: 'https://xiaozhe.loc.cc/avatar.jpg' }
+      { name: 'Link', val: 'https://xiaozheblog.vercel.app/' },
+      { name: 'Avatar', val: 'https://xiaozheblog.vercel.app/avatar.jpg' }
     ],
     cacheAvatar: false
   },
