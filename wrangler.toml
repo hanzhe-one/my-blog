@@ -1,0 +1,9 @@
+# Cloudflare Pages configuration for the blog.
+# Build command (set in the Cloudflare dashboard): bun run build
+# Build output directory (set in the Cloudflare dashboard): dist
+name = "my-blog"
+compatibility_date = "2026-12-20"
+
+# Environment variables are set in the Cloudflare dashboard, not here:
+# GITHUB_TOKEN — used by /api/github-contributions (optional; the route
+# falls back gracefully without it).
