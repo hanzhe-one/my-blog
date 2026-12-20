@@ -5,6 +5,7 @@ import type { AstroIntegration } from 'astro'
 import { rehypeHeadingIds } from '@astrojs/markdown-remark'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
+import cloudflare from '@astrojs/cloudflare'
 import vercel from '@astrojs/vercel'
 import AstroPureIntegration from 'astro-pure'
 import { defineConfig, svgoOptimizer } from 'astro/config'
@@ -66,10 +67,15 @@ const bilingualReadingTime = (): AstroIntegration => ({
   }
 })
 
+// One repo, two hosts: Vercel is the main site (default), Cloudflare Workers
+// serves the backup domain. The Worker build sets ADAPTER=cloudflare; the
+// Vercel build leaves it unset, so Vercel needs no dashboard changes.
+const isCloudflare = process.env.ADAPTER === 'cloudflare'
+
 // https://astro.build/config
 export default defineConfig({
   // [Basic]
-  site: 'https://xiaozheblog.vercel.app',
+  site: isCloudflare ? 'https://xiaozhe.loc.cc' : 'https://xiaozheblog.vercel.app',
   // Deploy to a sub path
   // https://astro-pure.js.org/docs/setup/deployment#platform-with-base-path
   // base: '/astro-pure/',
@@ -84,14 +90,10 @@ export default defineConfig({
 
   // [Adapter]
   // https://docs.astro.build/en/guides/deploy/
-  // 1. Vercel (serverless)
-  adapter: vercel({ imageService: true }),
+  // Vercel (main site) by default; Cloudflare Workers (backup domain) when
+  // ADAPTER=cloudflare. /api routes run on the server on both hosts.
+  adapter: isCloudflare ? cloudflare() : vercel({ imageService: true }),
   output: 'server',
-  // 2. Vercel (static)
-  // adapter: vercelStatic(),
-  // 3. Local (standalone)
-  // adapter: node({ mode: 'standalone' }),
-  // output: 'server',
 
   // [Assets]
   image: {

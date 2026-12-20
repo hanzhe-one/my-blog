@@ -7,7 +7,9 @@ const avatarBuffer = fs.readFileSync(path.resolve('./src/assets/avatar.jpg'))
 const avatarDataUrl = `data:image/png;base64,${avatarBuffer.toString('base64')}`
 
 const PRIMARY = '#659EB9'
-const SITE = 'xiaozheblog.vercel.app'
+// One repo, two hosts — see astro.config.ts. The OG images are generated at
+// build time (scripts/generate-og.ts), so this reads the build's ADAPTER.
+const SITE = process.env.ADAPTER === 'cloudflare' ? 'xiaozhe.loc.cc' : 'xiaozheblog.vercel.app'
 const LATIN_CHARS =
   'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,:;!?@#$%&*()[]{}<>/\\|-_=+"\'` ·⭐'
 

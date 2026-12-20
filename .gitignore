@@ -91,3 +91,8 @@ bunfig.toml
 # claude code agent workdir (worktrees, memory, etc.)
 .claude/
 .env*.local
+
+# Generated OG images (built by scripts/generate-og.ts)
+public/og/
+.cloudflare/
+.wrangler/
